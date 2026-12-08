@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sebuah kado kecil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;700;800&family=Courier+Prime&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="fx"></canvas>
+<canvas id="bloom"></canvas>
+
+</div>
+
+<!-- amplop -->
+<section class="intro" id="intro">
+  <p class="intro-teks">Klik ae amplopnya <b class="js-nama">Ness</b></p>
+  <button class="amplop" id="btnOpen" type="button" aria-label="Buka amplop">
+    <span class="amplop-tutup"></span><span class="segel"></span>
+  </button>
+  <p class="intro-kecil" id="introKecil"></p>
+</section>
+
+<main id="halaman" hidden>
+  <svg class="lampu" id="lampu" viewBox="0 0 1000 70" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+
+  <!-- 1. pembuka -->
+  <section class="bagian hero">
+    <div class="hero-teks muncul">
+      <p class="kecil-atas">Hapibaaaaa</p>
+      <h1 class="nama js-nama">eciiiiii</h1>
+      <p class="umur">yang ke-<b class="js-umur">28</b></p>
+    </div>
+    <figure class="potret muncul">
+      <span class="selotip"></span>
+      <div class="potret-foto" id="fotoUtama"><span class="js-inisial">A</span></div>
+    </figure>
+    <p class="geser">gw aja yg scroll<span>↓</span></p>
+  </section>
+
+  <!-- 2. surat -->
+  <section class="bagian surat-bagian">
+    <svg class="ilustrasi muncul" viewBox="0 0 200 170" id="svgSurat" aria-hidden="true"></svg>
+    <div class="kertas muncul" id="kertas"><p id="ketikan"></p></div>
+  </section>
+
+  <!-- 3. foto -->
+  <section class="bagian foto-bagian">
+    <div class="judul-bagian muncul">
+      <svg class="ilustrasi kecil" viewBox="0 0 200 170" id="svgKamera" aria-hidden="true"></svg>
+      <h2>foto u</h2>
+    </div>
+    <div class="papan" id="papan"></div>
+  </section>
+
+  <!-- 4. lagu -->
+  <section class="bagian lagu-bagian">
+    <h2 class="muncul">tambah lagu biar azekk</h2>
+    <div class="radio-wadah muncul">
+      <span class="not-wadah" id="not"></span>
+      <svg class="radio" viewBox="0 0 220 170" id="svgRadio" aria-hidden="true"></svg>
+    </div>
+    <p class="lagu-info muncul"><b id="laguJudul">Shape of My Heart</b><span id="laguArtis">Backstreet Boys</span></p>
+  </section>
+
+  <!-- 5. kue (yang ini memang diketuk) -->
+  <section class="bagian kue-bagian">
+    <h2 class="muncul">make a wish dulu</h2>
+    <p class="petunjuk muncul" id="petunjukKue">klik api di lilinnya bestie</p>
+    <div class="kue muncul" id="kue">
+      <div class="lilin-baris" id="lilin"></div>
+      <svg viewBox="0 40 200 150" id="svgKue" aria-hidden="true"></svg>
+    </div>
+  </section>
+
+  <!-- 6. balon (juga diketuk) -->
+  <section class="bagian balon-bagian">
+    <h2 class="muncul">pecahin balonnya</h2>
+    <p class="petunjuk muncul">tiap balon ada pesannya</p>
+    <div class="balon-wadah" id="balonWadah"></div>
+    <p class="pesan-balon" id="pesanBalon" aria-live="polite"></p>
+  </section>
+
+  <!-- 7. penutup -->
+  <section class="bagian penutup" id="penutup">
+    <div class="penutup-isi" id="penutupIsi"></div>
+    <svg class="tanaman" viewBox="0 0 120 160" id="svgTanaman" aria-hidden="true"></svg>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

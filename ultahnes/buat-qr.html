@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bikin QR kado</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #DCEFE1; color: #1E3A2B; font: 17px/1.5 system-ui, sans-serif; }
+  .box { width: min(440px, 92vw); background: #FFF9EE; border-radius: 20px; padding: 24px; display: grid; gap: 12px; box-shadow: 0 14px 34px #1E3A2B22; }
+  h1 { margin: 0; font-size: 24px; }
+  p { margin: 0; color: #4D6E5B; font-size: 15px; }
+  input { font: 16px system-ui; padding: 12px 14px; border-radius: 12px; border: 2px solid #A6D8B6; }
+  button { font: 700 16px system-ui; min-height: 46px; border-radius: 12px; border: 0; background: #2F7A55; color: #fff; cursor: pointer; }
+  #qr { justify-self: center; padding: 14px; background: #fff; border-radius: 12px; }
+  #qr:empty { display: none; }
+  .card { text-align: center; font-weight: 700; }
+</style>
+</head>
+<body>
+<form class="box" id="f">
+  <h1>Bikin QR buat kadonya</h1>
+  <p>Tempel link website kadomu (misalnya dari GitHub Pages atau Netlify), lalu tekan Buat.</p>
+  <input id="url" type="url" placeholder="https://namakamu.github.io/kado" required>
+  <button>Buat QR</button>
+  <div id="qr"></div>
+  <p class="card" id="cap" hidden>Scan aku ✈</p>
+  <p id="tip" hidden>Klik kanan gambar QR lalu "Simpan gambar", atau screenshot. Cetak, tempel di kartu, kasih ke orangnya.</p>
+</form>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+  const f = document.getElementById('f');
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const box = document.getElementById('qr');
+    box.innerHTML = '';
+    new QRCode(box, { text: document.getElementById('url').value.trim(), width: 240, height: 240, colorDark: '#1E3A2B', colorLight: '#ffffff' });
+    document.getElementById('cap').hidden = false;
+    document.getElementById('tip').hidden = false;
+  });
+}
+</script>
+</body>
+</html>
